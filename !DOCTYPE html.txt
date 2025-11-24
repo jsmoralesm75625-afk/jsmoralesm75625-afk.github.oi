@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppMente - Bienestar</title>
+  <style>
+    :root {
+      --primary: #0056b3;
+      /* Azul oscuro del logo */
+      --secondary: #4dabf7;
+      /* Azul claro */
+      --accent: #69db7c;
+      /* Verde hoja */
+      --bg: #f8f9fa;
+      --text: #333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      width: 100%;
+      padding: 20px 0;
+      text-align: center;
+      color: white;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    p.subtitle {
+      margin: 5px 0 0;
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    /* Contenedor Principal */
+    .container {
+      width: 90%;
+      max-width: 400px;
+      margin-top: 20px;
+      padding-bottom: 80px;
+      /* Espacio para el menú inferior */
+    }
+
+    /* Tarjetas */
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-top: 0;
+    }
+
+    /* Selector de Ánimo */
+    .mood-selector {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 15px;
+    }
+
+    .mood-btn {
+      font-size: 1.8rem;
+      background: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border-radius: 50%;
+      padding: 5px;
+    }
+
+    .mood-btn:hover,
+    .mood-btn.active {
+      transform: scale(1.2);
+      background-color: #e7f5ff;
+    }
+
+    /* Ejercicio de Respiración */
+    .circle-container {
+      height: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .breathing-circle {
+      width: 50px;
+      height: 50px;
+     
+      background-color: var(--accent);
+      border-radius: 50%;
+      transition: all 4s ease-in-out;
+      opacity: 0.6;
+    }
+
+    .expand {
+      transform: scale(2.5);
+      opacity: 0.9;
+    }
+
+    /* Botones Generales */
+    .action-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Menú Inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 15px 0;
+      border-top: 1px solid #eee;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-item {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #888;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>AppMente</h1>
+    <p class="subtitle">Tu compañero de bienestar emocional</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>¿Cómo te sientes hoy?</h2>
+      <div class="mood-selector">
+        <button class="mood-btn" onclick="selectMood(this, 'rad')">😁</button>
+        <button class="mood-btn" onclick="selectMood(this, 'good')">🙂</button>
+        <button class="mood-btn" onclick="selectMood(this, 'meh')">😐</button>
+        <button class="mood-btn" onclick="selectMood(this, 'sad')">😔</button>
+      </div>
+      <p id="mood-text" style="margin-top:15px; font-size:0.9rem; color:#666;">Selecciona una emoción</p>
+    </div>
+
+    <div class="card">
+      <h2>Momento de Calma</h2>
+      <p style="font-size: 0.9rem;">Sigue el círculo para respirar.</p>
+      <div class="circle-container">
+        <div class="breathing-circle" id="circle"></div>
+      </div>
+      <button class="action-btn" onclick="toggleBreathing()">Iniciar / Pausar</button>
+    </div>
+
+    <div class="card" style="border-left: 5px solid var(--accent);">
+      <h2>Consejo del Día</h2>
+      <p id="daily-tip" style="font-style: italic; color: #555;">"La paz viene de adentro. No la busques afuera."</p>
+      <button class="action-btn" style="background-color: var(--secondary);" onclick="newTip()">Nuevo Consejo</button>
+    </div>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active">🏠 Inicio</div>
+    <div class="nav-item">📊 Progreso</div>
+    <div class="nav-item">⚙ Ajustes</div>
+  </nav>
+
+  <script>
+    // Lógica para seleccionar el estado de ánimo
+    function selectMood(btn, mood) {
+      // Remover clase activa de todos
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+      // Añadir al seleccionado
+      btn.classList.add('active');
+      const texts = {
+        'rad': '¡Qué alegría verte así de bien!',
+        'good': 'Me alegra que tengas un buen día.',
+        'meh': 'Un día tranquilo está bien.',
+        'sad': 'Está bien no estar bien. Tómate un respiro.'
+      };
+      document.getElementById('mood-text').innerText = texts[mood];
+    }
+    // Lógica para la respiración
+    let isBreathing = false;
+    let interval;
+    const circle = document.getElementById('circle');
+
+    function toggleBreathing() {
+      if (isBreathing) {
+        clearInterval(interval);
+        circle.classList.remove('expand');
+        isBreathing = false;
+      } else {
+        isBreathing = true;
+        breathLoop();
+        interval = setInterval(breathLoop, 8000); // 4s in, 4s out
+      }
+    }
+
+    function breathLoop() {
+      circle.classList.add('expand');
+      setTimeout(() => {
+        if (isBreathing) circle.classList.remove('expand');
+      }, 4000);
+    }
+    // Lógica para consejos aleatorios
+    const tips = [
+      "Tómate 5 minutos para no hacer nada.",
+      "Bebe un vaso de agua y estírate.",
+      "Escribe tres cosas por las que estás agradecido.",
+      "Desconecta las notificaciones por una hora.",
+      "Observa tus pensamientos como si fueran nubes pasando."
+    ];
+
+    function newTip() {
+      const randomTip = tips[Math.floor(Math.random() * tips.length)];
+      document.getElementById('daily-tip').innerText = "${randomTip}";
+    }
+  </script>
+</body>
+
+</html>
